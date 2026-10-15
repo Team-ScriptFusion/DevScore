@@ -60,6 +60,19 @@
    * label carries the semantic colour, so meaning is never colour-only.
    */
   --ds-track: #eeeeee;
+
+  /*
+   * Categorical series (skill-category pie). Fixed order — adjacent slots are
+   * validated for colour-blind separation, so never reorder or cycle them.
+   * Slots 3-5 sit below 3:1 on white: always pair them with a text legend.
+   */
+  --ds-series-1: #2a78d6;
+  --ds-series-2: #eb6834;
+  --ds-series-3: #1baf7a;
+  --ds-series-4: #eda100;
+  --ds-series-5: #e87ba4;
+  --ds-series-6: #008300;
+  --ds-series-other: #a3a3a3;
   --ds-skeleton: #f1f1f1;
   --ds-skeleton-sheen: #f8f8f8;
   --ds-overlay: rgba(10, 10, 10, 0.45);

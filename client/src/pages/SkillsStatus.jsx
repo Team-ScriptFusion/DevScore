@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import DashboardLayout from '../components/DashboardLayout.jsx';
 import PageHeader from '../components/PageHeader.jsx';
 import SkillChips from '../components/SkillChips.jsx';
-import ReadinessScore from '../components/ReadinessScore.jsx';
 import GithubEvidence from '../components/GithubEvidence.jsx';
 import EmptyState from '../components/EmptyState.jsx';
 import { InlineLoader } from '../components/Spinner.jsx';
@@ -119,21 +118,15 @@ export default function SkillsStatus() {
         </div>
       )}
 
+      {/* No readiness score here: students never see their own score (the
+          server strips it from /resume/status). The evidence is theirs to see. */}
       {status?.uploaded && (
-        <>
-          <div className="card--stack">
-            <ReadinessScore
-              readiness={status.readiness}
-              emptyHint="Connect your GitHub account to unlock a readiness score based on your actual code."
-            />
-          </div>
-          <div className="card--stack">
-            <GithubEvidence
-              readiness={status.readiness}
-              emptyHint="Connect your GitHub account to see what evidence we can find in your public repositories."
-            />
-          </div>
-        </>
+        <div className="card--stack">
+          <GithubEvidence
+            readiness={status.readiness}
+            emptyHint="Connect your GitHub account to see what evidence we can find in your public repositories."
+          />
+        </div>
       )}
     </DashboardLayout>
   );

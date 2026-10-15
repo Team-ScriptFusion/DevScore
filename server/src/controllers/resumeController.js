@@ -26,7 +26,7 @@ export async function resumeStatus(req, res, next) {
     }
 
     const skills = await Resume.getSkills(resume.id);
-    const readiness = ReadinessReport.toPublicReadinessReport(
+    const readiness = ReadinessReport.toStudentReadinessReport(
       await ReadinessReport.findByResumeId(resume.id),
     );
     res.json({
@@ -126,7 +126,7 @@ export async function uploadResume(req, res, next) {
         const connection = await GithubConnection.findByUserId(req.user.id);
         if (connection) {
           await ReadinessReport.markPending(resume.id);
-          readiness = ReadinessReport.toPublicReadinessReport(
+          readiness = ReadinessReport.toStudentReadinessReport(
             await ReadinessReport.findByResumeId(resume.id),
           );
           scoreReadinessInBackground(resume, req.user, connection.username, skillNames);

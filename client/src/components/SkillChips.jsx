@@ -1,4 +1,4 @@
-const CATEGORY_LABELS = {
+export const CATEGORY_LABELS = {
   language: 'Languages',
   framework: 'Frameworks',
   database: 'Databases',

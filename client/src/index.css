@@ -2165,10 +2165,6 @@ a {
   color: var(--ds-text-faint);
 }
 
-/* on a tinted card the hole has to match its surface, not the default white */
-.readiness-hero--muted .score-ring__hole {
-  background: var(--ds-bg);
-}
 
 /* ---- Meters ---- */
 .meter {
@@ -2307,19 +2303,11 @@ a {
 }
 
 /* ---- Readiness hero (student dashboard) ---- */
-.readiness-hero {
-  display: flex;
-  align-items: center;
-  gap: 28px;
+.skill-profile {
   margin-bottom: 28px;
 }
 
-.readiness-hero__body {
-  flex: 1;
-  min-width: 0;
-}
-
-.readiness-hero__head {
+.skill-profile__head {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -2327,7 +2315,7 @@ a {
   margin-bottom: 6px;
 }
 
-.readiness-hero__title {
+.skill-profile__title {
   margin: 0;
   font-family: var(--ds-font-display);
   font-size: 19px;
@@ -2336,27 +2324,132 @@ a {
   color: var(--ds-heading);
 }
 
-.readiness-hero__band {
-  margin: 0 0 16px;
-  font-size: 14px;
-  line-height: 1.6;
-  color: var(--ds-text-muted);
-}
-
-.readiness-hero__band strong {
-  color: var(--ds-heading);
-  font-weight: 600;
-}
-
-.readiness-hero__meter {
-  max-width: 340px;
-}
-
-.readiness-hero__actions {
+.skill-profile__actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 18px;
+  margin-top: 20px;
+}
+
+/* ---- Skill-category pie (student dashboard) ---- */
+.skill-pie {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.skill-pie__chart {
+  position: relative;
+  flex: none;
+  width: 168px;
+  height: 168px;
+}
+
+.skill-pie__chart svg {
+  display: block;
+}
+
+/* 2px surface gap between slices */
+.skill-pie__slice {
+  stroke: var(--ds-surface);
+  stroke-width: 2;
+  transition: opacity var(--ds-transition);
+  cursor: default;
+}
+
+.skill-pie__slice.is-dimmed {
+  opacity: 0.3;
+}
+
+.skill-pie__empty-ring {
+  fill: none;
+  stroke: var(--ds-border-strong);
+  stroke-dasharray: 4 5;
+}
+
+.skill-pie__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  text-align: center;
+}
+
+.skill-pie__value {
+  font-family: var(--ds-font-display);
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--ds-heading);
+}
+
+.skill-pie__caption {
+  margin-top: 4px;
+  max-width: 96px;
+  font-size: 12px;
+  color: var(--ds-text-muted);
+}
+
+.skill-pie__legend {
+  flex: 1;
+  min-width: 220px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 2px;
+}
+
+.skill-pie__item {
+  display: grid;
+  grid-template-columns: 10px 1fr auto 44px;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: var(--ds-radius-xs);
+  font-size: 14px;
+  transition: background var(--ds-transition);
+}
+
+.skill-pie__item.is-active,
+.skill-pie__item:focus-visible {
+  background: var(--ds-bg);
+  outline: none;
+}
+
+.skill-pie__swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.skill-pie__label {
+  color: var(--ds-text);
+  font-weight: 500;
+}
+
+.skill-pie__count {
+  color: var(--ds-text-subtle);
+  font-size: 13px;
+}
+
+.skill-pie__pct {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--ds-heading);
+}
+
+.skill-profile__hint {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ds-text-muted);
 }
 
 /* ---- Readiness report (SkillsStatus + CandidateProfile) ---- */
@@ -2835,7 +2928,6 @@ a {
   .breadcrumb__sep {
     display: none;
   }
-  .readiness-hero,
   .readiness__summary {
     flex-direction: column;
     align-items: flex-start;
@@ -2911,8 +3003,8 @@ a {
 }
 
 @media (max-width: 560px) {
-  .readiness-hero__actions .btn-primary,
-  .readiness-hero__actions .btn-secondary {
+  .skill-profile__actions .btn-primary,
+  .skill-profile__actions .btn-secondary {
     width: 100%;
   }
   .stacked-meter__legend {

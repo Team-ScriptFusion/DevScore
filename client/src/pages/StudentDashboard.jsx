@@ -4,8 +4,7 @@ import DashboardLayout from '../components/DashboardLayout.jsx';
 import PageHeader from '../components/PageHeader.jsx';
 import SkillChips from '../components/SkillChips.jsx';
 import EmptyState from '../components/EmptyState.jsx';
-import Meter from '../components/Meter.jsx';
-import ScoreRing, { ScoreRingEmpty } from '../components/ScoreRing.jsx';
+import SkillPieChart from '../components/SkillPieChart.jsx';
 import { SkeletonCards } from '../components/Skeleton.jsx';
 import useReveal from '../hooks/useReveal.js';
 import { useAuth } from '../context/AuthContext.jsx';
@@ -70,115 +69,81 @@ function SetupCard({
   );
 }
 
+const VERIFY_BADGE = {
+  pending: { text: 'Checking GitHub…', badge: 'badge--pending' },
+  success: { text: 'GitHub evidence checked', badge: 'badge--verified' },
+  failed: { text: 'GitHub check failed', badge: 'badge--missing' },
+};
+
+const SKILLS_COPY = {
+  pending: 'Extracting skills from your resume…',
+  failed: "We couldn't extract skills from your resume. Try re-uploading it as a text-based PDF.",
+  success_no_skills_found:
+    'No recognizable technical skills were found in your resume. Add a skills section and re-upload.',
+};
+
 /**
- * Headline readiness. The score data already rides along on `resumeApi.status()`
- * — it was being fetched and discarded here, leaving the student's single most
- * important number two clicks away on the Skills Status page.
+ * Headline card: what the student's claimed skills are made of, as a
+ * category pie. Students never see their own readiness score (anti-gaming /
+ * anti-ranking-anxiety — see semantic_engine/README.md; the server strips it
+ * from /resume/status), so the dashboard leads with their skill mix instead.
+ * The GitHub check still shows as a status badge — whether it ran, not what it
+ * produced.
  */
-function ReadinessHero({ readiness, githubDone, resumeDone }) {
-  const status = readiness?.status;
+function SkillProfile({ resume, githubDone }) {
+  const uploaded = Boolean(resume?.uploaded);
+  const skillsStatus = resume?.skills?.status;
+  const readiness = resume?.readiness;
+  const verify = VERIFY_BADGE[readiness?.status];
+  const hasChart = uploaded && skillsStatus === 'success';
+  const needsReupload =
+    readiness?.status === 'failed' ||
+    skillsStatus === 'failed' ||
+    skillsStatus === 'success_no_skills_found';
 
-  if (status === 'success') {
-    return (
-      <div className="card readiness-hero">
-        <ScoreRing value={readiness.score} size="lg" suffix="/100" label={`Job readiness ${readiness.score} out of 100`} />
-        <div className="readiness-hero__body">
-          <div className="readiness-hero__head">
-            <h2 className="readiness-hero__title">Job Readiness</h2>
-            <span className="badge badge--verified">Scored</span>
-          </div>
-          <p className="readiness-hero__band">
-            Your profile reads as <strong>{readiness.band}</strong>. This is the
-            number recruiters see beside your name.
-          </p>
-          {readiness.confidence != null && (
-            <div className="readiness-hero__meter">
-              <Meter
-                value={Math.round(readiness.confidence * 100)}
-                label="Evidence confidence"
-                valueLabel={`${Math.round(readiness.confidence * 100)}%`}
-              />
-            </div>
-          )}
-          <div className="readiness-hero__actions">
-            <Link to="/student/skills" className="btn-secondary">
-              View full report
-            </Link>
-          </div>
-        </div>
-      </div>
-    );
+  let hint;
+  if (!uploaded) {
+    hint = 'Upload your resume and we’ll chart the skills you claim, by category.';
+  } else if (!hasChart) {
+    hint = SKILLS_COPY[skillsStatus] || 'Your skills will appear here once your resume is processed.';
+  } else if (readiness?.status === 'pending') {
+    hint = 'We’re checking these skills against your public GitHub code. This can take up to a minute.';
+  } else if (readiness?.status === 'failed') {
+    hint = `We couldn’t check your GitHub evidence${readiness.error ? ` (${readiness.error})` : ''}. Re-uploading your resume starts a fresh check.`;
+  } else if (!githubDone) {
+    hint = 'Connect GitHub so we can check these skills against your real code.';
+  } else {
+    hint = 'Each slice is one category’s share of the skills you claim.';
   }
 
-  if (status === 'pending') {
-    return (
-      <div className="card readiness-hero">
-        <ScoreRingEmpty size="lg" hint="…" />
-        <div className="readiness-hero__body">
-          <div className="readiness-hero__head">
-            <h2 className="readiness-hero__title">Job Readiness</h2>
-            <span className="badge badge--pending">Scoring</span>
-          </div>
-          <p className="readiness-hero__band">
-            We&rsquo;re verifying your claimed skills against your GitHub
-            activity. This can take up to a minute — the score appears here
-            automatically.
-          </p>
-        </div>
-      </div>
-    );
-  }
-
-  if (status === 'failed') {
-    return (
-      <div className="card readiness-hero">
-        <ScoreRingEmpty size="lg" />
-        <div className="readiness-hero__body">
-          <div className="readiness-hero__head">
-            <h2 className="readiness-hero__title">Job Readiness</h2>
-            <span className="badge badge--missing">Scoring failed</span>
-          </div>
-          <p className="readiness-hero__band">
-            We couldn&rsquo;t score your GitHub evidence
-            {readiness?.error ? ` (${readiness.error})` : ''}. Re-uploading your
-            resume will start a fresh run.
-          </p>
-          <div className="readiness-hero__actions">
-            <Link to="/student/resume" className="btn-secondary">
-              Re-upload resume
-            </Link>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  // Not scored yet — name the specific step that unlocks it.
-  const missing = !resumeDone ? 'resume' : !githubDone ? 'github' : null;
   return (
-    <div className="card readiness-hero">
-      <ScoreRingEmpty size="lg" />
-      <div className="readiness-hero__body">
-        <div className="readiness-hero__head">
-          <h2 className="readiness-hero__title">Job Readiness</h2>
-          <span className="badge badge--neutral">Not scored yet</span>
-        </div>
-        <p className="readiness-hero__band">
-          {missing === 'resume'
-            ? 'Upload your resume so we know which skills you claim, then connect GitHub to verify them against real code.'
-            : missing === 'github'
-              ? 'Connect your GitHub account to verify your claimed skills against your actual repositories.'
-              : 'Your score will appear here once we finish analysing your evidence.'}
-        </p>
-        {missing && (
-          <div className="readiness-hero__actions">
-            <Link
-              to={missing === 'resume' ? '/student/resume' : '/student/github'}
-              className="btn-primary"
-            >
-              {missing === 'resume' ? 'Upload Resume' : 'Connect GitHub'}
-            </Link>
-          </div>
+    <div className="card skill-profile">
+      <div className="skill-profile__head">
+        <h2 className="skill-profile__title">Your Skill Profile</h2>
+        {hasChart && verify && <span className={`badge ${verify.badge}`}>{verify.text}</span>}
+      </div>
+      <p className="skill-profile__hint">{hint}</p>
+
+      <SkillPieChart byCategory={hasChart ? resume.skills.byCategory : null} />
+
+      <div className="skill-profile__actions">
+        {!uploaded ? (
+          <Link to="/student/resume" className="btn-primary">
+            Upload Resume
+          </Link>
+        ) : !githubDone ? (
+          <Link to="/student/github" className="btn-primary">
+            Connect GitHub
+          </Link>
+        ) : needsReupload ? (
+          <Link to="/student/resume" className="btn-secondary">
+            Re-upload resume
+          </Link>
+        ) : null}
+        {hasChart && (
+          <Link to="/student/skills" className="btn-secondary">
+            View skill details
+          </Link>
         )}
       </div>
     </div>
@@ -188,7 +153,7 @@ function ReadinessHero({ readiness, githubDone, resumeDone }) {
 /**
  * Student dashboard — a three-step setup checklist (job role, resume, GitHub)
  * that gates whether a recruiter has anything to score (FR 8, feeds FR 41-46),
- * fronted by the readiness score those steps produce.
+ * fronted by the student's skill mix (never their score — see SkillProfile).
  * The role comes first: everything else is evidence measured against it.
  */
 export default function StudentDashboard() {
@@ -256,11 +221,7 @@ export default function StudentDashboard() {
         <SkeletonCards n={1} />
       ) : (
         <>
-          <ReadinessHero
-            readiness={resume?.readiness}
-            resumeDone={resumeDone}
-            githubDone={githubDone}
-          />
+          <SkillProfile resume={resume} githubDone={githubDone} />
 
           <div className={`setup-banner ${allDone ? 'setup-banner--done' : ''}`}>
             <span className="setup-banner__icon">

@@ -33,6 +33,33 @@ export function toPublicReadinessReport(row) {
   };
 }
 
+/**
+ * The student's own view of their report. Students cannot see their own score
+ * (anti-gaming / anti-ranking-anxiety — see semantic_engine/README.md), so
+ * everything numeric is dropped here, on the server, rather than just hidden in
+ * React: score, band, confidence, breakdown, category scores, and the warnings
+ * (which quote score points). What remains is evidence — which claimed skills
+ * real code backed, in which repos, and commit authorship.
+ */
+export function toStudentReadinessReport(row) {
+  if (!row) return null;
+  const report = row.report || null;
+  return {
+    status: row.status,
+    error: row.error,
+    requestedAt: row.requested_at,
+    completedAt: row.completed_at,
+    evidenceGap: report?.evidence_gap ?? null,
+    verdicts: (report?.verdicts ?? []).map((v) => ({
+      skill: v.skill,
+      status: v.status,
+      repos: v.repos ?? [],
+      explanation: v.explanation ?? null,
+    })),
+    authorship: report?.authorship ?? null,
+  };
+}
+
 /** Fetch the readiness report for one resume, or null if scoring was never started. */
 export async function findByResumeId(resumeId) {
   const { data, error } = await supabase
