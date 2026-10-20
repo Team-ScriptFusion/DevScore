@@ -5,6 +5,7 @@ import PageHeader from '../components/PageHeader.jsx';
 import SkillChips from '../components/SkillChips.jsx';
 import EmptyState from '../components/EmptyState.jsx';
 import SkillPieChart from '../components/SkillPieChart.jsx';
+import { SkillProofBoard, indexVerdicts } from '../components/SkillLedger.jsx';
 import { SkeletonCards } from '../components/Skeleton.jsx';
 import useReveal from '../hooks/useReveal.js';
 import { useAuth } from '../context/AuthContext.jsx';
@@ -180,6 +181,8 @@ export default function StudentDashboard() {
   }, []);
 
   const readinessStatus = resume?.readiness?.status;
+  const verdictsBySkill =
+    readinessStatus === 'success' ? indexVerdicts(resume.readiness.verdicts) : null;
 
   // Keep polling only while scoring is actually in flight, mirroring SkillsStatus.
   useEffect(() => {
@@ -348,7 +351,9 @@ export default function StudentDashboard() {
             <div>
               <h3>Your Claimed Skills</h3>
               <p className="muted">
-                Extracted from your resume — this is what recruiters see.
+                {verdictsBySkill
+                  ? 'What recruiters see from your resume, marked by how far your public code backs each skill.'
+                  : 'Extracted from your resume. This is what recruiters see.'}
               </p>
             </div>
             <Link to="/student/skills" className="btn-secondary">
@@ -356,11 +361,15 @@ export default function StudentDashboard() {
               <ChevronRightIcon />
             </Link>
           </div>
-          <SkillChips
-            status={resume.skills?.status}
-            byCategory={resume.skills?.byCategory}
-            uncategorized={resume.skills?.uncategorized}
-          />
+          {resume.skills?.status === 'success' ? (
+            <SkillProofBoard
+              byCategory={resume.skills.byCategory}
+              uncategorized={resume.skills.uncategorized}
+              verdictsBySkill={verdictsBySkill}
+            />
+          ) : (
+            <SkillChips status={resume.skills?.status} />
+          )}
         </div>
       )}
 

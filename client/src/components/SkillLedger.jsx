@@ -128,8 +128,14 @@ function sortedCategories(byCategory) {
     .sort(([a, aSkills], [b, bSkills]) => bSkills.length - aSkills.length || rank(a) - rank(b));
 }
 
-function ProofMark({ proof }) {
-  return <span className={`proof-mark proof-mark--${proof}`} aria-hidden="true" />;
+/** `announce` adds the status as screen-reader text where nothing visible says it. */
+function ProofMark({ proof, announce = false }) {
+  return (
+    <>
+      <span className={`proof-mark proof-mark--${proof}`} aria-hidden="true" />
+      {announce && proof !== 'unchecked' && <span className="sr-only">{PROOF[proof].label}: </span>}
+    </>
+  );
 }
 
 function readinessSentence(readinessStatus, backed, claimed) {
@@ -278,12 +284,12 @@ function LedgerRow({ id, icon, title, skills, verdictsBySkill, openSkill, onTogg
                     title={PROOF[proof].label}
                     onClick={() => onToggle(key)}
                   >
-                    <ProofMark proof={proof} />
+                    <ProofMark proof={proof} announce />
                     {skill}
                   </button>
                 ) : (
                   <span className={`claim-token claim-token--${proof}`}>
-                    <ProofMark proof={proof} />
+                    <ProofMark proof={proof} announce />
                     {skill}
                   </span>
                 )}
@@ -338,6 +344,73 @@ export default function SkillLedger({ byCategory, uncategorized, verdictsBySkill
         />
       )}
     </ul>
+  );
+}
+
+/**
+ * Dashboard-sized view of the same claims: categories flow into columns, each
+ * with a thin proof bar and its skills as marked plain text. Read-only — the
+ * evidence itself lives on the Skills Status page.
+ */
+export function SkillProofBoard({ byCategory, uncategorized, verdictsBySkill }) {
+  const extras = Array.isArray(uncategorized) ? uncategorized : [];
+  const groups = [
+    ...sortedCategories(byCategory).map(([category, skills]) => ({
+      id: category,
+      title: CATEGORY_LABELS[category] || category,
+      skills,
+    })),
+    ...(extras.length > 0 ? [{ id: 'uncategorized', title: 'Also mentioned', skills: extras }] : []),
+  ];
+
+  return (
+    <div className={`proof-board ${verdictsBySkill ? '' : 'proof-board--unchecked'}`}>
+      {verdictsBySkill && (
+        <ul className="proof-legend proof-board__legend">
+          {['backed', 'partly', 'open'].map((p) => (
+            <li key={p}>
+              <ProofMark proof={p} />
+              {PROOF[p].short}
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className="proof-board__groups">
+        {groups.map(({ id, title, skills }) => {
+          const sorted = [...skills].sort(byProofThenName(verdictsBySkill));
+          const proofs = sorted.map((s) => proofOf(s, verdictsBySkill));
+          const backed = proofs.filter((p) => p === 'backed').length;
+          return (
+            <section className="proof-board__group" key={id}>
+              <header className="proof-board__head">
+                <span className="ledger__icon">
+                  <CategoryIcon category={id} />
+                </span>
+                <h4>{title}</h4>
+                <span className="proof-board__count">
+                  {verdictsBySkill ? `${backed} of ${skills.length} backed` : skills.length}
+                </span>
+              </header>
+              {verdictsBySkill && (
+                <div className="proof-board__bar" aria-hidden="true">
+                  {proofs.map((p, i) => (
+                    <span className={`proof-strip__cell--${p}`} key={i} />
+                  ))}
+                </div>
+              )}
+              <ul className="proof-board__skills">
+                {sorted.map((skill, i) => (
+                  <li key={skill} title={verdictsBySkill ? PROOF[proofs[i]].label : undefined}>
+                    <ProofMark proof={proofs[i]} announce />
+                    {skill}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })}
+      </div>
+    </div>
   );
 }
 

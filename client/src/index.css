@@ -3253,6 +3253,105 @@ button.claim-token:focus-visible,
   color: var(--ds-text);
 }
 
+/* Proof board — the dashboard's compact read of the same claims. Categories
+   flow into balanced columns instead of one stretched list. */
+.proof-board__legend {
+  margin-bottom: 18px;
+  font-size: 12.5px;
+  color: var(--ds-text-subtle);
+}
+
+.proof-board__groups {
+  columns: 3 260px;
+  column-gap: 40px;
+}
+
+.proof-board__group {
+  break-inside: avoid;
+  padding: 14px 0 18px;
+  border-top: 1px solid var(--ds-border-soft);
+}
+
+.proof-board__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.proof-board__head h4 {
+  margin: 0;
+  font-family: var(--ds-font-display);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ds-heading);
+}
+
+.proof-board__count {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ds-text-subtle);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.proof-board__bar {
+  display: flex;
+  gap: 2px;
+  height: 4px;
+  margin-top: 10px;
+}
+
+.proof-board__bar span {
+  flex: 1;
+  border-radius: 2px;
+  background: var(--ds-track);
+}
+
+.proof-board__bar .proof-strip__cell--backed {
+  background: var(--ds-primary);
+}
+
+.proof-board__bar .proof-strip__cell--partly {
+  background: var(--ds-series-4);
+}
+
+.proof-board__skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 16px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.proof-board__skills li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ds-text);
+}
+
+.proof-board__skills .proof-mark {
+  width: 8px;
+  height: 8px;
+}
+
+.proof-board__skills .proof-mark--open {
+  border-width: 1.25px;
+}
+
+.proof-board__skills li:has(.proof-mark--open) {
+  color: var(--ds-text-muted);
+}
+
+.proof-board--unchecked .proof-mark {
+  display: none;
+}
+
 /* Skills the code shows but the resume doesn't claim — an invitation to act. */
 .unclaimed {
   margin-top: 20px;
