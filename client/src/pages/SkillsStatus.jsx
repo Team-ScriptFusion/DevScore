@@ -3,8 +3,11 @@ import { Link } from 'react-router-dom';
 import DashboardLayout from '../components/DashboardLayout.jsx';
 import PageHeader from '../components/PageHeader.jsx';
 import SkillChips from '../components/SkillChips.jsx';
-import SkillCategoryCards, { SkillSummary } from '../components/SkillCategoryCards.jsx';
-import GithubEvidence from '../components/GithubEvidence.jsx';
+import SkillLedger, {
+  ProofSummary,
+  UnclaimedSkills,
+  indexVerdicts,
+} from '../components/SkillLedger.jsx';
 import EmptyState from '../components/EmptyState.jsx';
 import { InlineLoader } from '../components/Spinner.jsx';
 import { resumeApi } from '../lib/api.js';
@@ -59,12 +62,19 @@ export default function SkillsStatus() {
 
   const skillsStatus = status?.skills?.status;
   const label = STATUS_LABEL[skillsStatus];
+  const skills = status?.skills;
+  const claimed = [
+    ...Object.values(skills?.byCategory || {}).flat(),
+    ...(skills?.uncategorized || []),
+  ];
+  const verdictsBySkill =
+    readinessStatus === 'success' ? indexVerdicts(status.readiness.verdicts) : null;
 
   return (
     <DashboardLayout>
       <PageHeader
         title="Skills Status"
-        subtitle="The skills we extracted from your resume — this is exactly what recruiters see."
+        subtitle="What recruiters see from your resume, and which of those claims your public code backs up."
         actions={
           status?.uploaded && (
             <Link to="/student/resume" className="btn-secondary">
@@ -91,55 +101,56 @@ export default function SkillsStatus() {
         </div>
       ) : (
         <>
-          <div className="card">
-            <div className="card-head resume-head">
-              <span className="resume-head__icon">
+          <section className="card resume-panel">
+            <div className="resume-panel__file">
+              <span className="resume-panel__icon">
                 <ResumeIcon />
               </span>
-              <div className="resume-head__meta">
-                <h3>{status.filename}</h3>
-                {status.skills?.extractedAt && (
-                  <p className="muted" title={absoluteDate(status.skills.extractedAt)}>
-                    Extracted {relativeDate(status.skills.extractedAt)}
-                  </p>
-                )}
-              </div>
-              {label && <span className={`badge ${label.badge}`}>{label.text}</span>}
+              <h3>{status.filename}</h3>
+              {skillsStatus === 'success' && skills?.extractedAt ? (
+                <p className="muted" title={absoluteDate(skills.extractedAt)}>
+                  Read {relativeDate(skills.extractedAt)}
+                </p>
+              ) : (
+                label && <span className={`badge ${label.badge}`}>{label.text}</span>
+              )}
             </div>
 
-            {skillsStatus === 'success' ? (
-              <SkillSummary byCategory={status.skills?.byCategory} />
+            {skillsStatus === 'success' && claimed.length > 0 ? (
+              <ProofSummary
+                skills={claimed}
+                verdictsBySkill={verdictsBySkill}
+                readiness={status.readiness}
+              />
             ) : (
-              <SkillChips status={skillsStatus} />
-            )}
-
-            {skillsStatus === 'failed' && (
-              <div className="state-panel__actions">
-                <Link to="/student/resume" className="btn-secondary">
-                  Re-upload resume
-                </Link>
+              <div className="resume-panel__state">
+                <SkillChips status={skillsStatus} />
+                {skillsStatus === 'failed' && (
+                  <div className="state-panel__actions">
+                    <Link to="/student/resume" className="btn-secondary">
+                      Re-upload resume
+                    </Link>
+                  </div>
+                )}
               </div>
             )}
-          </div>
+          </section>
 
-          {skillsStatus === 'success' && (
-            <SkillCategoryCards
-              byCategory={status.skills?.byCategory}
-              uncategorized={status.skills?.uncategorized}
-            />
+          {/* No readiness score here: students never see their own score (the
+              server strips it from /resume/status). The evidence is theirs to see. */}
+          {skillsStatus === 'success' && claimed.length > 0 && (
+            <>
+              <SkillLedger
+                byCategory={skills.byCategory}
+                uncategorized={skills.uncategorized}
+                verdictsBySkill={verdictsBySkill}
+              />
+              {readinessStatus === 'success' && (
+                <UnclaimedSkills verdicts={status.readiness.verdicts} />
+              )}
+            </>
           )}
         </>
-      )}
-
-      {/* No readiness score here: students never see their own score (the
-          server strips it from /resume/status). The evidence is theirs to see. */}
-      {status?.uploaded && (
-        <div className="card--stack">
-          <GithubEvidence
-            readiness={status.readiness}
-            emptyHint="Connect your GitHub account to see what evidence we can find in your public repositories."
-          />
-        </div>
       )}
     </DashboardLayout>
   );

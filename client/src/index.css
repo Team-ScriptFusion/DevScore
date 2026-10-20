@@ -2831,242 +2831,526 @@ a {
   margin-top: 20px;
 }
 
-/* ---- Skills Status: resume header, summary, category cards ---- */
-.card-head.resume-head {
-  align-items: center;
-  justify-content: flex-start;
+/* ---- Skills Status: resume panel, proof summary, claim ledger ---- */
+.resume-panel {
+  padding: 0;
+  overflow: hidden;
 }
 
-.resume-head__icon {
+.resume-panel__file {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--ds-border-soft);
+}
+
+.resume-panel__icon {
   display: grid;
   place-items: center;
   flex: none;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--ds-radius-sm);
-  background: var(--ds-primary-soft);
-  border: 1px solid var(--ds-primary-border);
-  color: var(--ds-primary);
+  width: 34px;
+  height: 34px;
+  border-radius: var(--ds-radius-xs);
+  background: var(--ds-bg);
+  border: 1px solid var(--ds-border);
+  color: var(--ds-text-muted);
 }
 
-.resume-head__meta {
+.resume-panel__file h3 {
   flex: 1;
   min-width: 0;
-}
-
-.resume-head__meta h3 {
+  margin: 0;
+  font-family: var(--ds-font-display);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ds-heading);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.skill-summary {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+.resume-panel__file p {
+  flex: none;
   margin: 0;
-  padding-top: 18px;
-  border-top: 1px solid var(--ds-border-soft);
+  font-size: 13px;
 }
 
-.skill-summary__stat {
-  padding: 0 20px;
-  border-left: 1px solid var(--ds-border-soft);
+.resume-panel__state {
+  padding: 24px;
 }
 
-.skill-summary__stat:first-child {
-  padding-left: 0;
-  border-left: 0;
+/* Proof summary — the page's one loud element is the strip below. */
+.proof {
+  padding: 28px 24px 24px;
 }
 
-.skill-summary dt {
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--ds-text-subtle);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin-bottom: 6px;
+/* The sentence sits on the number's foot, so a wrapped second line still
+   closes level with the figure instead of hanging below it. */
+.proof__headline {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  max-width: 64ch;
+  margin: 0 0 22px;
 }
 
-.skill-summary dd {
-  margin: 0;
+.proof__count {
+  flex: none;
   font-family: var(--ds-font-display);
-  font-size: 28px;
+  font-size: 68px;
   font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
   color: var(--ds-heading);
   font-variant-numeric: tabular-nums;
 }
 
-.skill-summary dd.skill-summary__text {
-  font-size: 18px;
-  line-height: 1.25;
-  padding-top: 2px;
-}
-
-.skill-summary__text span {
-  display: block;
-  margin-top: 2px;
-  font-family: var(--ds-font);
-  font-size: 12px;
+.proof__sentence {
+  font-family: var(--ds-font-display);
+  font-size: 21px;
   font-weight: 500;
-  letter-spacing: 0;
-  color: var(--ds-text-subtle);
-}
-
-.skill-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: var(--ds-grid-gap);
-  margin-top: 20px;
-}
-
-.skill-card {
-  display: flex;
-  flex-direction: column;
-  background: var(--ds-surface);
-  border: 1px solid var(--ds-border);
-  border-radius: var(--ds-radius);
-  box-shadow: var(--ds-shadow);
-  padding: 18px 20px 20px;
-  transition: border-color var(--ds-transition), box-shadow var(--ds-transition),
-    transform var(--ds-transition);
-}
-
-.skill-card:hover {
-  border-color: var(--ds-border-hover);
-  box-shadow: var(--ds-shadow-hover);
-  transform: translateY(-1px);
-}
-
-.skill-card--muted {
-  background: transparent;
-  border-style: dashed;
-  border-color: var(--ds-border-strong);
-  box-shadow: none;
-}
-
-.skill-card--muted:hover {
-  box-shadow: none;
-  transform: none;
-}
-
-.skill-card__head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding-bottom: 14px;
-  margin-bottom: 14px;
-  border-bottom: 1px solid var(--ds-border-soft);
-}
-
-.skill-card__icon {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 36px;
-  height: 36px;
-  border-radius: var(--ds-radius-xs);
-  background: var(--ds-primary-soft);
-  border: 1px solid var(--ds-primary-border);
-  color: var(--ds-primary);
-}
-
-.skill-card--muted .skill-card__icon {
-  background: var(--ds-bg);
-  border-color: var(--ds-border-strong);
-  color: var(--ds-text-subtle);
-}
-
-.skill-card__heading {
-  flex: 1;
-  min-width: 0;
-}
-
-.skill-card__title {
-  margin: 0;
-  font-family: var(--ds-font-display);
-  font-size: 15px;
-  font-weight: 600;
+  line-height: 1.35;
   letter-spacing: -0.015em;
-  color: var(--ds-heading);
+  color: var(--ds-text);
+  text-wrap: balance;
+  padding-bottom: 1px;
 }
 
-.skill-card__hint {
-  margin: 2px 0 0;
-  font-size: 12px;
-  color: var(--ds-text-subtle);
+.proof-strip {
+  display: flex;
+  gap: 3px;
+  height: 34px;
 }
 
-.skill-card__count {
-  flex: none;
-  min-width: 28px;
-  padding: 2px 9px;
-  border-radius: var(--ds-radius-pill);
-  background: var(--ds-bg);
-  border: 1px solid var(--ds-border);
-  font-size: 12px;
-  font-weight: 600;
-  text-align: center;
-  color: var(--ds-text-muted);
-  font-variant-numeric: tabular-nums;
+.proof-strip__cell {
+  flex: 1;
+  min-width: 3px;
+  border-radius: 3px;
+  background: var(--ds-track);
+  transform-origin: bottom;
+  animation: proof-fill 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: min(calc(var(--i) * 26ms), 900ms);
 }
 
-.skill-card__list {
+.proof-strip__cell--backed {
+  background: var(--ds-primary);
+}
+
+.proof-strip__cell--partly {
+  background: var(--ds-series-4);
+}
+
+.proof-strip__cell--unchecked {
+  background: var(--ds-skeleton);
+}
+
+.proof-strip--pending .proof-strip__cell {
+  animation: proof-pulse 1.6s ease-in-out infinite;
+  animation-delay: min(calc(var(--i) * 40ms), 1200ms);
+}
+
+@keyframes proof-fill {
+  from {
+    opacity: 0;
+    transform: scaleY(0.2);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes proof-pulse {
+  0%,
+  100% {
+    background: var(--ds-skeleton);
+  }
+  50% {
+    background: var(--ds-border-strong);
+  }
+}
+
+.proof__foot {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--ds-text-muted);
+}
+
+.proof-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.skill-tag {
-  padding: 5px 10px;
-  border-radius: var(--ds-radius-xs);
-  background: var(--ds-bg);
-  border: 1px solid var(--ds-border);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.3;
-  color: var(--ds-text);
-  transition: background var(--ds-transition), border-color var(--ds-transition),
-    color var(--ds-transition);
+.proof-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
 }
 
-.skill-card:not(.skill-card--muted) .skill-tag:hover {
-  background: var(--ds-primary-soft);
-  border-color: var(--ds-primary-border);
-  color: var(--ds-primary-hover);
+.proof-legend strong,
+.proof__authorship strong {
+  color: var(--ds-heading);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
-.skill-card--muted .skill-tag {
-  background: var(--ds-surface);
+.proof__authorship {
+  margin: 0;
+}
+
+.proof__hint {
+  margin: 0;
+  font-size: 14px;
   color: var(--ds-text-muted);
 }
 
-@media (max-width: 560px) {
-  .skill-summary {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 16px;
+.proof__hint a {
+  color: var(--ds-primary);
+  font-weight: 600;
+}
+
+/* Shape carries the meaning too: filled, half, hollow. */
+.proof-mark {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  box-sizing: border-box;
+}
+
+.proof-mark--backed {
+  background: var(--ds-primary);
+}
+
+.proof-mark--partly {
+  border: 1.5px solid var(--ds-series-4);
+  background: linear-gradient(to right, var(--ds-series-4) 50%, transparent 50%);
+}
+
+.proof-mark--open {
+  border: 1.5px solid var(--ds-text-faint);
+}
+
+.proof-mark--unchecked {
+  background: var(--ds-border-strong);
+}
+
+/* Claim ledger — one row per category. */
+.ledger {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius);
+  box-shadow: var(--ds-shadow);
+}
+
+.ledger__row {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 24px;
+  padding: 18px 24px;
+  border-top: 1px solid var(--ds-border-soft);
+}
+
+.ledger__row:first-child {
+  border-top: 0;
+}
+
+.ledger__label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  align-self: start;
+  min-height: 33px;
+}
+
+.ledger__icon {
+  display: grid;
+  place-items: center;
+  color: var(--ds-text-subtle);
+}
+
+.ledger__label h4 {
+  margin: 0;
+  font-family: var(--ds-font-display);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ds-heading);
+}
+
+.ledger__count {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ds-text-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+.ledger__tokens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.claim-token {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px 7px 10px;
+  border: 1px solid var(--ds-border);
+  border-radius: 6px;
+  background: var(--ds-surface);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ds-text);
+}
+
+button.claim-token {
+  cursor: pointer;
+  transition: border-color var(--ds-transition), background var(--ds-transition);
+}
+
+button.claim-token:hover {
+  border-color: var(--ds-border-input-hover);
+  background: var(--ds-bg);
+}
+
+button.claim-token[aria-expanded='true'] {
+  border-color: var(--ds-heading);
+  background: var(--ds-bg);
+}
+
+button.claim-token:focus-visible,
+.ledger-detail__close:focus-visible {
+  outline: none;
+  border-color: var(--ds-primary);
+  box-shadow: var(--ds-focus-ring);
+}
+
+.claim-token--open,
+.claim-token--unchecked {
+  color: var(--ds-text-muted);
+}
+
+/* With no GitHub check at all, every mark would be the same grey square. */
+.ledger--unchecked .proof-mark {
+  display: none;
+}
+
+.ledger--unchecked .claim-token {
+  padding-left: 12px;
+}
+
+.ledger__row--muted .ledger__label h4 {
+  color: var(--ds-text-muted);
+}
+
+.ledger__row--muted .claim-token {
+  background: transparent;
+  border-style: dashed;
+  color: var(--ds-text-muted);
+}
+
+.ledger-detail {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-xs);
+  background: var(--ds-bg);
+  animation: ledger-detail-in 0.18s ease both;
+}
+
+@keyframes ledger-detail-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
   }
-  .skill-summary__stat:last-child {
-    grid-column: 1 / -1;
-    padding-left: 0;
-    padding-top: 14px;
-    border-left: 0;
-    border-top: 1px solid var(--ds-border-soft);
+  to {
+    opacity: 1;
+    transform: none;
   }
-  .skill-cards {
+}
+
+.ledger-detail__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.ledger-detail__head strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ds-heading);
+}
+
+.ledger-detail__status {
+  font-size: 13px;
+  color: var(--ds-text-subtle);
+}
+
+.ledger-detail__close {
+  margin-left: auto;
+  padding: 3px 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ds-text-muted);
+  cursor: pointer;
+}
+
+.ledger-detail__close:hover {
+  color: var(--ds-heading);
+}
+
+.ledger-detail__repos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--ds-text-muted);
+}
+
+.ledger-detail__repos code {
+  padding: 2px 7px;
+  border: 1px solid var(--ds-border);
+  border-radius: 4px;
+  background: var(--ds-surface);
+  font-family: var(--ds-font-mono);
+  font-size: 12px;
+  color: var(--ds-text);
+}
+
+.ledger-detail__why {
+  max-width: 72ch;
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ds-text);
+}
+
+/* Skills the code shows but the resume doesn't claim — an invitation to act. */
+.unclaimed {
+  margin-top: 20px;
+  padding: 22px 24px;
+  border: 1px solid var(--ds-primary-border);
+  border-radius: var(--ds-radius);
+  background: var(--ds-primary-soft);
+}
+
+.unclaimed__intro h3 {
+  margin: 0 0 4px;
+  font-family: var(--ds-font-display);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ds-heading);
+}
+
+.unclaimed__intro p {
+  max-width: 64ch;
+  margin: 0;
+  font-size: 14px;
+}
+
+.unclaimed__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.unclaimed__list li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 12px;
+  border: 1px solid var(--ds-primary-border);
+  border-radius: 6px;
+  background: var(--ds-surface);
+}
+
+.unclaimed__list strong {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ds-heading);
+}
+
+.unclaimed__list span {
+  font-size: 12px;
+  color: var(--ds-text-subtle);
+}
+
+@media (max-width: 640px) {
+  .resume-panel__file {
+    flex-wrap: wrap;
+    padding: 14px 16px;
+  }
+  .resume-panel__file p {
+    width: 100%;
+    padding-left: 46px;
+  }
+  .proof,
+  .resume-panel__state {
+    padding: 22px 16px 18px;
+  }
+  .proof__headline {
+    gap: 12px;
+  }
+  .proof__count {
+    font-size: 52px;
+  }
+  .proof__sentence {
+    font-size: 17px;
+  }
+  .proof-strip {
+    gap: 2px;
+    height: 28px;
+  }
+  .ledger__row {
     grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 16px;
+  }
+  .ledger__label {
+    min-height: 0;
+  }
+  .unclaimed {
+    padding: 18px 16px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .skill-card,
-  .skill-card:hover {
-    transition: none;
-    transform: none;
+  .proof-strip__cell,
+  .proof-strip--pending .proof-strip__cell,
+  .ledger-detail {
+    animation: none;
   }
 }
 
