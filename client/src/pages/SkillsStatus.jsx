@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import DashboardLayout from '../components/DashboardLayout.jsx';
 import PageHeader from '../components/PageHeader.jsx';
 import SkillChips from '../components/SkillChips.jsx';
+import SkillCategoryCards, { SkillSummary } from '../components/SkillCategoryCards.jsx';
 import GithubEvidence from '../components/GithubEvidence.jsx';
 import EmptyState from '../components/EmptyState.jsx';
 import { InlineLoader } from '../components/Spinner.jsx';
@@ -89,33 +90,45 @@ export default function SkillsStatus() {
           />
         </div>
       ) : (
-        <div className="card">
-          <div className="card-head">
-            <div>
-              <h3>{status.filename}</h3>
-              {status.skills?.extractedAt && (
-                <p className="muted" title={absoluteDate(status.skills.extractedAt)}>
-                  Extracted {relativeDate(status.skills.extractedAt)}
-                </p>
-              )}
+        <>
+          <div className="card">
+            <div className="card-head resume-head">
+              <span className="resume-head__icon">
+                <ResumeIcon />
+              </span>
+              <div className="resume-head__meta">
+                <h3>{status.filename}</h3>
+                {status.skills?.extractedAt && (
+                  <p className="muted" title={absoluteDate(status.skills.extractedAt)}>
+                    Extracted {relativeDate(status.skills.extractedAt)}
+                  </p>
+                )}
+              </div>
+              {label && <span className={`badge ${label.badge}`}>{label.text}</span>}
             </div>
-            {label && <span className={`badge ${label.badge}`}>{label.text}</span>}
+
+            {skillsStatus === 'success' ? (
+              <SkillSummary byCategory={status.skills?.byCategory} />
+            ) : (
+              <SkillChips status={skillsStatus} />
+            )}
+
+            {skillsStatus === 'failed' && (
+              <div className="state-panel__actions">
+                <Link to="/student/resume" className="btn-secondary">
+                  Re-upload resume
+                </Link>
+              </div>
+            )}
           </div>
 
-          <SkillChips
-            status={skillsStatus}
-            byCategory={status.skills?.byCategory}
-            uncategorized={status.skills?.uncategorized}
-          />
-
-          {skillsStatus === 'failed' && (
-            <div className="state-panel__actions">
-              <Link to="/student/resume" className="btn-secondary">
-                Re-upload resume
-              </Link>
-            </div>
+          {skillsStatus === 'success' && (
+            <SkillCategoryCards
+              byCategory={status.skills?.byCategory}
+              uncategorized={status.skills?.uncategorized}
+            />
           )}
-        </div>
+        </>
       )}
 
       {/* No readiness score here: students never see their own score (the
