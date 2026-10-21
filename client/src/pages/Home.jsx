@@ -10,6 +10,7 @@ import {
   EvidenceGapIcon,
 } from '../components/FeatureIcons.jsx';
 import GlassWindow from '../components/home/GlassWindow.jsx';
+import useLenis from '../hooks/useLenis.js';
 import './Home.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -123,6 +124,8 @@ export default function Home() {
   const dashboardHref = isAuthed ? ROLE_HOME[user.role] || '/student' : null;
   const primaryHref = isAuthed ? dashboardHref : '/signup';
   const primaryLabel = isAuthed ? 'Go to Dashboard' : 'Get your score — free';
+
+  useLenis();
 
   const rootRef = useRef(null);
   const scoreValueRef = useRef(null);

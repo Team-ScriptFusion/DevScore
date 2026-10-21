@@ -494,3 +494,16 @@
 .proof-strip__cell--partly {
   background: linear-gradient(180deg, #fcd34d, #d97706);
 }
+
+/* Lenis: let it own scrolling; native smooth-scroll would fight it. */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
