@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import Logo from '../components/Logo.jsx';
 import AuthAside from '../components/AuthAside.jsx';
+import useReveal from '../hooks/useReveal.js';
 import { AuthProviderButtons } from '../components/ProviderIcons.jsx';
 import { authApi } from '../lib/api.js';
 import { authErrorMessage } from '../lib/authErrors.js';
@@ -21,6 +22,7 @@ export default function Login() {
   const queryError = params.get('error');
 
   const [form, setForm] = useState(EMPTY_FORM);
+  const revealRef = useReveal([], { stagger: 0.06 });
   const [formError, setFormError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
@@ -56,7 +58,7 @@ export default function Login() {
     <div className="auth-screen">
       <div className="auth-layout">
         <section className="auth-panel">
-          <div className="auth-panel__inner">
+          <div className="auth-panel__inner" ref={revealRef}>
             <Link to="/" className="auth-back">
               &larr; Back to home
             </Link>

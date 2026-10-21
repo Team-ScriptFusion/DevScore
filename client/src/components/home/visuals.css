@@ -1,0 +1,200 @@
+/*
+ * Shared marketing visuals: the three.js wave host and the frosted "app window"
+ * cards. Used by the landing hero and the auth screens, so they live outside
+ * Home.css and carry literal values instead of the .home-scoped --h-* tokens.
+ */
+/* ---- three.js canvas ---- */
+.home-wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 64%;
+  z-index: 0;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 100%);
+}
+
+.home-wave canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  animation: home-wave-in 2.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.home-wave--fallback {
+  background:
+    repeating-linear-gradient(90deg, rgba(74, 222, 128, 0.18) 0 2px, transparent 2px 10px),
+    radial-gradient(70% 90% at 50% 100%, rgba(34, 197, 94, 0.35), transparent 70%);
+  -webkit-mask-image: radial-gradient(80% 90% at 50% 100%, #000 30%, transparent 75%);
+  mask-image: radial-gradient(80% 90% at 50% 100%, #000 30%, transparent 75%);
+}
+
+@keyframes home-wave-in {
+  from { opacity: 0; transform: scale(1.06) translateY(30px); }
+  to { opacity: 1; transform: none; }
+}
+
+
+.glass-window {
+  position: relative;
+  padding: 12px 16px 18px;
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(120, 255, 170, 0.2) 0%, rgba(30, 90, 55, 0.22) 45%, rgba(10, 30, 20, 0.35) 100%);
+  border: 1px solid rgba(160, 255, 200, 0.28);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 0 30px rgba(74, 222, 128, 0.08),
+    0 30px 60px -20px rgba(0, 0, 0, 0.75), 0 0 40px -10px rgba(34, 197, 94, 0.35);
+}
+
+.glass-window__bar {
+  display: flex;
+  gap: 6px;
+  margin: -12px -16px 10px;
+  padding: 9px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 16px 16px 0 0;
+}
+
+.glass-window__bar i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.glass-window__title {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #effff5;
+  margin-bottom: 12px;
+}
+
+.glass-window__body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gw-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.gw-lines span {
+  height: 9px;
+  border-radius: 6px;
+  background: rgba(200, 255, 220, 0.16);
+}
+
+.gw-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.gw-chips span {
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: #d1fae5;
+  background: rgba(74, 222, 128, 0.14);
+  border: 1px solid rgba(74, 222, 128, 0.22);
+}
+
+.gw-score {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.gw-ring {
+  --pct: 82%;
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: conic-gradient(#4ade80 0 var(--pct), rgba(255, 255, 255, 0.1) var(--pct) 100%);
+  box-shadow: 0 0 22px -4px rgba(74, 222, 128, 0.6);
+}
+
+.gw-ring::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: #0c1a12;
+}
+
+.gw-ring span {
+  position: relative;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+
+.gw-ring--lg {
+  width: 84px;
+  height: 84px;
+}
+
+.gw-ring--lg::before {
+  inset: 8px;
+  background: #0d1210;
+}
+
+.gw-ring--lg span {
+  font-size: 28px;
+}
+
+.gw-score__verdict {
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+}
+
+.gw-score__desc {
+  font-size: 12px;
+  color: rgba(220, 255, 235, 0.65);
+}
+
+.gw-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.gw-list div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(200, 255, 220, 0.08);
+  font-size: 12.5px;
+  color: #e6fff0;
+}
+
+.gw-list i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  box-shadow: 0 0 8px currentColor;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .home-wave canvas {
+    animation: none;
+  }
+}

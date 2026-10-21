@@ -1,0 +1,496 @@
+/*
+ * Dark glass layer.
+ * The landing page's visual language (pages/Home.css) applied app-wide:
+ * framed panels, glass cards, glowing green pills, monospace eyebrows.
+ * Loaded after index.css (see main.jsx) so it refines those structural rules
+ * without restating layout; every colour still comes from tokens.css.
+ * Breakpoint-specific tweaks carry their own media queries so the responsive
+ * section of index.css keeps working.
+ */
+
+::selection {
+  background: rgba(74, 222, 128, 0.3);
+  color: #fff;
+}
+
+:where(h1, h2, h3, h4) {
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+/* ---- Ambient glow behind every app screen ---- */
+.app-shell {
+  position: relative;
+  isolation: isolate;
+}
+
+.app-shell::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 560px;
+  background:
+    radial-gradient(50% 90% at 75% 0%, rgba(34, 197, 94, 0.1), transparent 70%),
+    radial-gradient(40% 60% at 20% 0%, rgba(45, 212, 191, 0.05), transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ---- Sidebar: the landing hero's framed "screen" ---- */
+.sidebar {
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 45% at 50% 0%, rgba(255, 255, 255, 0.035), transparent 60%),
+    linear-gradient(180deg, #0b0f0d 0%, #070a08 100%);
+}
+
+.sidebar::after {
+  content: '';
+  position: absolute;
+  left: -30%;
+  right: -30%;
+  bottom: -130px;
+  height: 240px;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(34, 197, 94, 0.22), transparent 70%);
+  filter: blur(30px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+@media (min-width: 769px) {
+  .sidebar {
+    top: 10px;
+    height: calc(100vh - 20px);
+    margin: 10px 0 10px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--ds-sidebar-border);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+}
+
+.sidebar__brand-sub,
+.sidebar__section-label,
+.sidebar__soon {
+  font-family: var(--ds-font-mono);
+  font-weight: 500;
+}
+
+.sidebar__link.is-active {
+  background: linear-gradient(90deg, rgba(74, 222, 128, 0.13), rgba(74, 222, 128, 0.03));
+  box-shadow: inset 0 0 0 1px rgba(74, 222, 128, 0.16);
+  font-weight: 500;
+}
+
+.sidebar__link.is-active::before {
+  box-shadow: 0 0 10px var(--ds-sidebar-accent);
+}
+
+/* ---- Topbar ---- */
+.topbar__search {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: var(--ds-radius-pill);
+}
+
+.topbar__search:focus {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.topbar__menu {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.avatar {
+  box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.18);
+}
+
+/* ---- Glass cards ---- */
+.card,
+.placeholder {
+  background: var(--ds-glass-solid);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.35s var(--ds-ease);
+}
+
+.card:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.card-head h3,
+.table-card__header h3,
+.section-head h2,
+.section-head h3 {
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+/* ---- Page header: landing-style eyebrow + display title ---- */
+.page-header__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--ds-font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--ds-accent);
+}
+
+.page-header__eyebrow::before {
+  content: '';
+  width: 16px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.page-title {
+  font-size: clamp(26px, 2.4vw, 34px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+}
+
+/* ---- Stat cards ---- */
+.stat-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 18%;
+  right: 18%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(74, 222, 128, 0.55), transparent);
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
+}
+
+.stat-card:hover::before {
+  opacity: 1;
+}
+
+.stat-card__label {
+  font-family: var(--ds-font-mono);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+
+.stat-card__value {
+  font-size: 38px;
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-card__icon {
+  border: 1px solid var(--ds-primary-border);
+  color: var(--ds-accent);
+  box-shadow: inset 0 0 18px rgba(74, 222, 128, 0.08);
+}
+
+/* ---- Tables ---- */
+.data-table th {
+  background: #0f1512;
+  font-family: var(--ds-font-mono);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+
+.data-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.data-table__score-value {
+  font-weight: 600;
+}
+
+/* ---- Buttons: the landing page's glowing pill + ghost glass ---- */
+.btn-primary {
+  border: 1px solid rgba(134, 239, 172, 0.5);
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-primary-gradient);
+  color: #f0fff6;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.btn-primary:hover {
+  background: var(--ds-primary-gradient);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-primary:disabled:hover {
+  background: var(--ds-primary-gradient);
+  transform: none;
+}
+
+/* after .btn-primary — the provider buttons share its element and drop the glow */
+.btn-google,
+.btn-github {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--ds-border-strong);
+  color: var(--ds-text);
+  box-shadow: none;
+}
+
+.btn-google:hover,
+.btn-github:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--ds-border-input-hover);
+  box-shadow: none;
+}
+
+.btn-secondary {
+  border-radius: var(--ds-radius-pill);
+  background: rgba(255, 255, 255, 0.04);
+  font-weight: 500;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.btn-link {
+  color: var(--ds-accent);
+  font-weight: 500;
+}
+
+.btn-link--danger {
+  color: var(--ds-missing);
+}
+
+/* ---- Inputs ---- */
+.auth-field {
+  font-weight: 500;
+}
+
+.auth-field input,
+.auth-field textarea,
+.auth-field select {
+  background-color: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+}
+
+.auth-field input:focus,
+.auth-field textarea:focus,
+.auth-field select:focus {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.auth-field select option {
+  background: var(--ds-surface);
+  color: var(--ds-text);
+}
+
+/* ---- Modal ---- */
+.modal-backdrop {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.modal {
+  border-color: var(--ds-border-strong);
+}
+
+.credential-box {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* ---- Data visuals: glow on fills ---- */
+.score-ring {
+  filter: drop-shadow(0 0 14px rgba(74, 222, 128, 0.22));
+}
+
+.score-ring__hole {
+  background: #0e1311;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.score-ring__value {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.meter__fill--primary,
+.meter__fill--verified {
+  background: linear-gradient(90deg, #0d9488, #4ade80);
+  box-shadow: 0 0 10px rgba(74, 222, 128, 0.4);
+}
+
+.meter__fill--pending {
+  background: linear-gradient(90deg, #b45309, #fbbf24);
+}
+
+.stacked-meter__seg--primary {
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.45);
+}
+
+.setup-card.is-next {
+  box-shadow: var(--ds-focus-ring), 0 0 40px -16px rgba(34, 197, 94, 0.6);
+}
+
+.setup-card.is-done .setup-card__step,
+.setup-card.is-next .setup-card__step,
+.setup-banner__icon {
+  box-shadow: 0 0 12px rgba(74, 222, 128, 0.45);
+}
+
+/* ---- Ribbed glow (RibGlow.jsx) ---- */
+.rib-glow {
+  position: absolute;
+  left: -5%;
+  right: -5%;
+  bottom: 0;
+  height: 70%;
+  z-index: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(90deg, rgba(110, 255, 160, 0.45) 0 2px, transparent 2px 11px);
+  -webkit-mask-image: radial-gradient(60% 100% at 50% 100%, #000 0%, rgba(0, 0, 0, 0.35) 45%, transparent 75%);
+  mask-image: radial-gradient(60% 100% at 50% 100%, #000 0%, rgba(0, 0, 0, 0.35) 45%, transparent 75%);
+  opacity: 0.45;
+}
+
+.has-ribs {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.has-ribs > :not(.rib-glow) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Skill profile — the student dashboard's hero card */
+.skill-profile {
+  background:
+    radial-gradient(70% 55% at 50% 115%, rgba(34, 197, 94, 0.22), transparent 70%),
+    var(--ds-glass-solid);
+}
+
+.skill-profile .rib-glow {
+  height: 55%;
+  opacity: 0.3;
+}
+
+.skill-profile__title {
+  font-weight: 500;
+}
+
+/* ---- Auth screens ---- */
+.auth-screen {
+  background: var(--ds-bg);
+  position: relative;
+  isolation: isolate;
+}
+
+.auth-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(45% 50% at 20% 0%, rgba(34, 197, 94, 0.08), transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.auth-panel h1 {
+  font-size: 34px;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+}
+
+.auth-back {
+  padding: 7px 14px;
+  border: 1px solid var(--ds-border-strong);
+  border-radius: var(--ds-radius-pill);
+  background: rgba(255, 255, 255, 0.03);
+  font-weight: 500;
+}
+
+.auth-back:hover {
+  color: var(--ds-heading);
+  border-color: var(--ds-primary-border);
+}
+
+.auth-switch a {
+  color: var(--ds-accent);
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .auth-panel h1 {
+    font-size: 28px;
+  }
+}
+
+/* ---- Standalone screens (404, OAuth callback, full-page loaders) ---- */
+.centered-status {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(60% 50% at 50% 110%, rgba(34, 197, 94, 0.2), transparent 70%),
+    var(--ds-bg);
+}
+
+.centered-status > :not(.rib-glow) {
+  position: relative;
+  z-index: 1;
+}
+
+.not-found__eyebrow {
+  font-family: var(--ds-font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ds-accent);
+}
+
+.not-found__code {
+  margin: 6px 0 14px;
+  font-size: clamp(96px, 16vw, 168px);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  background: linear-gradient(180deg, #e9fff1 10%, #22c55e 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 30px rgba(34, 197, 94, 0.3));
+}
+
+.not-found__title {
+  font-size: 26px;
+  font-weight: 500;
+}
+
+/* Keep the brand frame in view while a long form (signup) scrolls. */
+@media (min-width: 901px) {
+  .auth-aside {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+}
+
+/* Name-hashed avatar tints are mid-dark, so their initials stay white. */
+[class*="avatar--tint-"] {
+  color: #fff;
+}
+
+/* Proof strip (Skills Status): the landing gradients instead of flat blocks. */
+.proof-strip__cell--backed {
+  background: linear-gradient(180deg, #4ade80, #16a34a);
+  box-shadow: 0 0 14px -4px rgba(74, 222, 128, 0.6);
+}
+
+.proof-strip__cell--partly {
+  background: linear-gradient(180deg, #fcd34d, #d97706);
+}

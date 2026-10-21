@@ -21,7 +21,9 @@ export default function PageTransition({ children }) {
     gsap.fromTo(
       nodeRef.current,
       { opacity: 0, y: 14 },
-      { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' },
+      // clearProps drops the leftover transform: a transformed ancestor becomes
+      // the containing block for position:fixed, which breaks ScrollTrigger pins.
+      { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out', clearProps: 'transform' },
     );
   }, [location.pathname]);
 

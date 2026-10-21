@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth, ROLE_HOME } from '../context/AuthContext.jsx';
 import { PageLoader } from '../components/Spinner.jsx';
+import RibGlow from '../components/RibGlow.jsx';
 
 /**
  * OAuth callback landing (FR 8 / FR 18). The server has already set the
@@ -31,12 +32,16 @@ export default function AuthCallback() {
   if (error) {
     return (
       <div className="centered-status">
-        {error} <a href="/login">Return to sign in</a>
+        <RibGlow />
+        <p>
+          {error} <a href="/login">Return to sign in</a>
+        </p>
       </div>
     );
   }
   return (
     <div className="centered-status">
+      <RibGlow />
       <PageLoader label="Signing you in…" />
     </div>
   );

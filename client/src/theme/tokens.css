@@ -1,110 +1,118 @@
 /*
- * DevScore design tokens — teal editorial system.
- * Values are kept in lockstep with the marketing layer (pages/Home.css) so the
- * app and the landing page read as one product. Components reference these
- * variables only; Home.css intentionally hard-codes the same hexes.
+ * DevScore design tokens — dark "glowing dune" system.
+ * Matches the marketing layer (pages/Home.css): near-black canvas, Geist type,
+ * green glow accents and glass surfaces. Components reference these variables
+ * only, so every app screen re-themes from here.
  */
 :root {
+  color-scheme: dark;
+
   /* Brand */
-  --ds-primary: #0d9488;
-  --ds-primary-hover: #0f766e;
-  --ds-primary-soft: #f0fdfa;
-  --ds-primary-border: #ccfbf1;
-  --ds-primary-bright: #2dd4bf;
-  --ds-accent: #2dd4bf;
+  --ds-primary: #22c55e;
+  --ds-primary-hover: #16a34a;
+  --ds-primary-soft: rgba(74, 222, 128, 0.08);
+  --ds-primary-border: rgba(74, 222, 128, 0.25);
+  --ds-primary-bright: #4ade80;
+  --ds-accent: #4ade80;
+  /* The landing page's glowing pill — shared by .btn-primary. */
+  --ds-primary-gradient: linear-gradient(180deg, #2fbf6a 0%, #158a48 100%);
 
   /* Surfaces */
-  --ds-bg: #fafafa;
-  --ds-surface: #ffffff;
+  --ds-bg: #060807;
+  --ds-surface: #0d1210;
+  --ds-surface-raised: #121915;
+  --ds-glass: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+  --ds-glass-solid: linear-gradient(180deg, #111714 0%, #0c110f 100%);
 
-  /* Dark surfaces (sidebar) */
-  --ds-sidebar: #0a0a0a;
-  --ds-sidebar-text: #e5e5e5;
-  --ds-sidebar-muted: #a3a3a3;
-  --ds-sidebar-active: #171717;
-  --ds-sidebar-accent: #2dd4bf;
-  --ds-sidebar-border: #262626;
+  /* Sidebar — the same framed panel as the landing hero */
+  --ds-sidebar: #0a0e0c;
+  --ds-sidebar-text: #dfe6e2;
+  --ds-sidebar-muted: #8f9a94;
+  --ds-sidebar-active: rgba(74, 222, 128, 0.09);
+  --ds-sidebar-accent: #4ade80;
+  --ds-sidebar-border: rgba(255, 255, 255, 0.08);
 
-  /* Text */
-  --ds-heading: #0a0a0a;
-  --ds-text: #171717;
-  --ds-text-muted: #525252;
-  --ds-text-subtle: #737373;
-  --ds-text-faint: #a3a3a3;
+  /* Text — muted/subtle both clear 4.5:1 on --ds-surface */
+  --ds-heading: #f3f6f4;
+  --ds-text: #dfe6e2;
+  --ds-text-muted: #9aa59f;
+  --ds-text-subtle: #808b85;
+  --ds-text-faint: #5f6a64;
 
   /* Lines */
-  --ds-border: #ececec;
-  --ds-border-soft: #f0f0f0;
-  --ds-border-strong: #e5e5e5;
-  /* The card-lift hover border and the input hover border. Both were literal
-     hexes repeated across index.css before they were named. */
-  --ds-border-hover: #dddddd;
-  --ds-border-input-hover: #d4d4d4;
+  --ds-border: rgba(255, 255, 255, 0.08);
+  --ds-border-soft: rgba(255, 255, 255, 0.05);
+  --ds-border-strong: rgba(255, 255, 255, 0.12);
+  --ds-border-hover: rgba(74, 222, 128, 0.28);
+  --ds-border-input-hover: rgba(255, 255, 255, 0.2);
 
   /* Status (verification badges) */
-  --ds-verified: #16a34a;
-  --ds-verified-bg: #dcfce7;
-  --ds-verified-border: #bbf7d0;
-  --ds-pending: #b45309;
-  --ds-pending-bg: #fef3c7;
-  --ds-pending-border: #fde68a;
-  --ds-missing: #dc2626;
-  --ds-missing-bg: #fee2e2;
-  --ds-missing-border: #fecaca;
-  --ds-success-soft: #f0fdf4;
+  --ds-verified: #4ade80;
+  --ds-verified-bg: rgba(74, 222, 128, 0.12);
+  --ds-verified-border: rgba(74, 222, 128, 0.28);
+  --ds-pending: #fbbf24;
+  --ds-pending-bg: rgba(251, 191, 36, 0.12);
+  --ds-pending-border: rgba(251, 191, 36, 0.28);
+  --ds-missing: #f87171;
+  --ds-missing-bg: rgba(248, 113, 113, 0.12);
+  --ds-missing-border: rgba(248, 113, 113, 0.28);
+  --ds-success-soft: rgba(74, 222, 128, 0.06);
 
   /*
    * Data layer — score rings, meters, skeletons. `--ds-track` is the unfilled
-   * remainder of any progress indicator and matches the marketing page's ring
-   * (Home.jsx conic-gradient). The ring fill is always brand teal: the band
-   * label carries the semantic colour, so meaning is never colour-only.
+   * remainder of any progress indicator. The ring fill is always brand green:
+   * the band label carries the semantic colour, so meaning is never colour-only.
    */
-  --ds-track: #eeeeee;
+  --ds-track: rgba(255, 255, 255, 0.08);
 
   /*
    * Categorical series (skill-category pie). Fixed order — adjacent slots are
    * validated for colour-blind separation, so never reorder or cycle them.
-   * Slots 3-5 sit below 3:1 on white: always pair them with a text legend.
+   * Lightened from the light-theme slots so each clears 3:1 on --ds-surface.
    */
-  --ds-series-1: #2a78d6;
-  --ds-series-2: #eb6834;
-  --ds-series-3: #1baf7a;
-  --ds-series-4: #eda100;
-  --ds-series-5: #e87ba4;
-  --ds-series-6: #008300;
-  --ds-series-other: #a3a3a3;
-  --ds-skeleton: #f1f1f1;
-  --ds-skeleton-sheen: #f8f8f8;
-  --ds-overlay: rgba(10, 10, 10, 0.45);
+  --ds-series-1: #4d94ea;
+  --ds-series-2: #f07c4d;
+  --ds-series-3: #2cc48c;
+  --ds-series-4: #f2b01f;
+  --ds-series-5: #ee8fb2;
+  --ds-series-6: #3fa83f;
+  --ds-series-other: #7b8680;
+  --ds-skeleton: rgba(255, 255, 255, 0.05);
+  --ds-skeleton-sheen: rgba(255, 255, 255, 0.09);
+  --ds-overlay: rgba(2, 4, 3, 0.72);
 
   /* Shape */
   --ds-radius-xs: 8px;
   --ds-radius-sm: 10px;
-  --ds-radius: 16px;
-  --ds-radius-lg: 18px;
+  --ds-radius: 18px;
+  --ds-radius-lg: 22px;
   --ds-radius-pill: 999px;
 
   /* Elevation */
-  --ds-shadow: 0 1px 2px rgba(10, 10, 10, 0.04);
-  --ds-shadow-hover: 0 8px 20px rgba(10, 10, 10, 0.06);
-  --ds-shadow-lg: 0 24px 60px -20px rgba(10, 10, 10, 0.18),
-    0 4px 12px rgba(10, 10, 10, 0.05);
-  --ds-shadow-primary: 0 1px 2px rgba(13, 148, 136, 0.35);
-  --ds-shadow-primary-hover: 0 2px 8px rgba(13, 148, 136, 0.28);
-  --ds-focus-ring: 0 0 0 3px rgba(13, 148, 136, 0.16);
+  --ds-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --ds-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 1px 2px rgba(0, 0, 0, 0.4);
+  --ds-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 18px 40px -18px rgba(0, 0, 0, 0.8),
+    0 0 30px -14px rgba(34, 197, 94, 0.35);
+  --ds-shadow-lg: 0 40px 80px -30px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --ds-shadow-primary: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -2px 6px rgba(0, 0, 0, 0.25),
+    0 0 0 3px rgba(34, 197, 94, 0.1), 0 8px 26px -8px rgba(34, 197, 94, 0.6);
+  --ds-shadow-primary-hover: inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 -2px 6px rgba(0, 0, 0, 0.25),
+    0 0 0 5px rgba(34, 197, 94, 0.14), 0 12px 34px -8px rgba(34, 197, 94, 0.75);
+  --ds-glow: 0 0 18px rgba(74, 222, 128, 0.45);
+  --ds-focus-ring: 0 0 0 3px rgba(74, 222, 128, 0.22);
 
-  /* Type — Space Grotesk is loaded at 500/600/700 only */
-  --ds-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+  /* Type */
+  --ds-font: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
     Helvetica, Arial, sans-serif;
-  --ds-font-display: 'Space Grotesk', 'Inter', -apple-system,
-    BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --ds-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --ds-font-display: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ds-font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* Layout rhythm — card grids and table rows across the dashboards. */
-  --ds-grid-gap: 18px;
+  --ds-grid-gap: 16px;
   --ds-content-pad: 40px;
 
-  --ds-transition: 0.15s ease;
+  --ds-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ds-transition: 0.2s ease;
   --ds-z-drawer: 40;
   --ds-z-topbar: 20;
   --ds-z-modal: 60;

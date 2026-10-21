@@ -4,6 +4,7 @@ import DashboardLayout from '../components/DashboardLayout.jsx';
 import PageHeader from '../components/PageHeader.jsx';
 import SkillChips from '../components/SkillChips.jsx';
 import EmptyState from '../components/EmptyState.jsx';
+import RibGlow from '../components/RibGlow.jsx';
 import SkillPieChart from '../components/SkillPieChart.jsx';
 import { SkillProofBoard, indexVerdicts } from '../components/SkillLedger.jsx';
 import { SkeletonCards } from '../components/Skeleton.jsx';
@@ -118,7 +119,8 @@ function SkillProfile({ resume, githubDone }) {
   }
 
   return (
-    <div className="card skill-profile">
+    <div className="card skill-profile has-ribs">
+      <RibGlow />
       <div className="skill-profile__head">
         <h2 className="skill-profile__title">Your Skill Profile</h2>
         {hasChart && verify && <span className={`badge ${verify.badge}`}>{verify.text}</span>}
