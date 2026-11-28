@@ -1,0 +1,6 @@
+# Search and AI crawlers are welcome on all public pages.
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://dev-score-one.vercel.app/sitemap.xml

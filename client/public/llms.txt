@@ -1,0 +1,25 @@
+# DevScore
+
+> DevScore is an evidence-driven job-readiness scoring system for software engineering candidates. It compares the skills claimed on a resume with evidence mined from the candidate's public GitHub activity and produces an explainable 0-100 readiness score.
+
+## How it works
+
+1. Create an account (Google, GitHub, or email and password).
+2. Link a public GitHub account and upload a resume.
+3. Claimed skills are matched against real repository evidence: languages, commits, repositories and contribution history.
+4. Share the evidence-backed score and breakdown with recruiters.
+
+## Key facts
+
+- Audience: job-seeking developers, and recruiters reviewing them.
+- Each claimed skill is reported as verified, partial evidence, or unverified.
+- Only public repositories are analysed.
+- A score stays private until the candidate chooses to share it.
+- Built by Team ScriptFusion as an academic final-year project.
+
+## Links
+
+- [Home](https://dev-score-one.vercel.app/): overview of features and how scoring works
+- [Sign up](https://dev-score-one.vercel.app/signup): create an account
+- [Log in](https://dev-score-one.vercel.app/login)
+- [Source code](https://github.com/Team-ScriptFusion/DevScore)

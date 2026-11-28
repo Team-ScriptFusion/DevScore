@@ -11,10 +11,86 @@
       href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <title>DevScore</title>
+    <title>DevScore | Evidence-Based Developer Job Readiness Score</title>
+    <meta
+      name="description"
+      content="DevScore compares the skills on your resume with evidence from your public GitHub repositories and gives you an explainable 0-100 job readiness score."
+    />
+    <meta name="theme-color" content="#0d9488" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DevScore" />
+    <meta property="og:title" content="DevScore | Evidence-Based Developer Job Readiness Score" />
+    <meta
+      property="og:description"
+      content="DevScore compares the skills on your resume with evidence from your public GitHub repositories and gives you an explainable 0-100 job readiness score."
+    />
+    <meta property="og:image" content="https://dev-score-one.vercel.app/brand/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="DevScore: turn your GitHub into proof recruiters trust" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="DevScore | Evidence-Based Developer Job Readiness Score" />
+    <meta
+      name="twitter:description"
+      content="DevScore compares the skills on your resume with evidence from your public GitHub repositories and gives you an explainable 0-100 job readiness score."
+    />
+    <meta name="twitter:image" content="https://dev-score-one.vercel.app/brand/og-image.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://dev-score-one.vercel.app/#organization",
+            "name": "Team ScriptFusion",
+            "url": "https://dev-score-one.vercel.app/",
+            "sameAs": ["https://github.com/Team-ScriptFusion"]
+          },
+          {
+            "@type": "WebSite",
+            "name": "DevScore",
+            "url": "https://dev-score-one.vercel.app/",
+            "publisher": { "@id": "https://dev-score-one.vercel.app/#organization" }
+          },
+          {
+            "@type": "WebApplication",
+            "name": "DevScore",
+            "url": "https://dev-score-one.vercel.app/",
+            "description": "DevScore compares the skills on your resume with evidence from your public GitHub repositories and gives you an explainable 0-100 job readiness score.",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "publisher": { "@id": "https://dev-score-one.vercel.app/#organization" }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <!-- Readable summary for crawlers that do not run JavaScript. Mirrors the landing page. -->
+    <noscript>
+      <h1>Turn your GitHub into proof recruiters trust.</h1>
+      <p>
+        DevScore reads your resume, mines your public repositories, and turns your real, shipped
+        work into a transparent 0&ndash;100 readiness score.
+      </p>
+      <h2>What DevScore does</h2>
+      <ul>
+        <li>Resume skill extraction: the languages, frameworks and tools you claim.</li>
+        <li>GitHub evidence mining: repositories, languages, commits and contribution history.</li>
+        <li>Weighted readiness score: one explainable 0&ndash;100 score.</li>
+        <li>Evidence gap dashboard: verified versus unverified skills.</li>
+      </ul>
+      <h2>How it works</h2>
+      <ol>
+        <li>Create an account.</li>
+        <li>Link a public GitHub account and upload your resume.</li>
+        <li>Your claimed skills are matched against real repository evidence.</li>
+        <li>Share your score and breakdown with recruiters.</li>
+      </ol>
+      <p><a href="/signup">Sign up</a> or <a href="/login">log in</a>.</p>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

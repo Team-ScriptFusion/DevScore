@@ -3,6 +3,7 @@ import { AuthProvider } from './context/AuthContext.jsx';
 import { SearchProvider } from './context/SearchContext.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import PageTransition from './components/PageTransition.jsx';
+import RouteMeta from './components/RouteMeta.jsx';
 import Home from './pages/Home.jsx';
 import Login from './pages/Login.jsx';
 import Signup from './pages/Signup.jsx';
@@ -22,6 +23,7 @@ export default function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
+        <RouteMeta />
         {/*
           Above <Routes> on purpose: a page claims the topbar search box by
           calling useSearch() in its own body, which runs before the
