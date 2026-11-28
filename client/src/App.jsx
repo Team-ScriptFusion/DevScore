@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { SearchProvider } from './context/SearchContext.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
@@ -24,6 +25,7 @@ export default function App() {
     <AuthProvider>
       <BrowserRouter>
         <RouteMeta />
+        <Analytics />
         {/*
           Above <Routes> on purpose: a page claims the topbar search box by
           calling useSearch() in its own body, which runs before the
